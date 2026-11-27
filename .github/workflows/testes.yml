@@ -1,0 +1,19 @@
+name: Testes da lógica
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes-nativos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar e executar testes
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -I Pratica_04/Core/Inc \
+            testes/test_lab04.c Pratica_04/Core/Src/lab04.c -o /tmp/test_lab04
+          /tmp/test_lab04
